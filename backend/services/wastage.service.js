@@ -2,7 +2,7 @@ import { wastageRepo } from "../db/wastage.repo.js";
 import { pool, tx } from "../db/index.js";
 import { posFloat } from "../middleware/validate.js";
 import { notificationService } from "./notification.service.js";
-
+import { userRepo } from "../db/user.repo.js";
 export const wastageService = {
   async getMyAllocations(user) {
     return await wastageRepo.getWorkerAllocations(user.id, user.role);
