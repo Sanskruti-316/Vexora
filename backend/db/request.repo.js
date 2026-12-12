@@ -78,11 +78,11 @@ export const requestRepo = {
 
   async getRequests({ isWorker, userId, userRole, statusFilter }) {
     let sql = `
-      SELECT r.*, 
-             coalesce(u.name, w.name, 'Worker #' || r.worker_id) as worker_name, 
-             coalesce(u.email, w.email, '') as worker_email, 
-             coalesce(u.owner_id, w.owner_id) as worker_owner_id 
-      FROM requests r 
+      SELECT r.*,
+             coalesce(u.name, w.name, 'Worker #' || r.worker_id) as worker_name,
+             coalesce(u.email, w.email, '') as worker_email,
+             coalesce(u.owner_id, w.owner_id) as worker_owner_id
+      FROM requests r
       LEFT JOIN users u ON u.id = r.worker_id AND u.role = 'worker'
       LEFT JOIN worker w ON w.worker_id = r.worker_id
     `;
@@ -126,8 +126,8 @@ export const requestRepo = {
 
   async getRequestById(requestId, client = pool) {
     const { rows } = await client.query(
-      `SELECT r.*, u.name as worker_name, u.owner_id as worker_owner_id 
-       FROM requests r 
+      `SELECT r.*, u.name as worker_name, u.owner_id as worker_owner_id
+       FROM requests r
        JOIN users u ON u.id = r.worker_id AND u.role = 'worker'
        WHERE r.id = $1`,
       [requestId]

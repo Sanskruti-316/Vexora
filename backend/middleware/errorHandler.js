@@ -1,4 +1,3 @@
-// Async handler wrapper that catches promise rejections and forwards to express error handling
 export const h = (fn) => (req, res, next) => {
   Promise.resolve(fn(req, res, next)).catch((err) => {
     console.error("API Error:", err);

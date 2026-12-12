@@ -9,12 +9,10 @@ import notificationRoutes from "./notification.routes.js";
 
 const apiRouter = Router();
 
-// Health Check Endpoint
 apiRouter.get("/health", (req, res) => {
   res.json({ status: "ok", timestamp: new Date().toISOString() });
 });
 
-// Mount Sub-routers
 apiRouter.use(authRoutes);
 apiRouter.use(timberRoutes);
 apiRouter.use(requestRoutes);

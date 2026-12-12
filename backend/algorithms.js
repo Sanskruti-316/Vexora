@@ -1,17 +1,7 @@
-/**
- * TIMBER MANAGEMENT SYSTEM ALGORITHMS
- * Complete implementation of Sorting (Merge Sort), Filtering (Linear),
- * and Searching (Binary Search) algorithms as specified.
- */
-
-// ============================================================================
-// 1. HELPER COMPARATOR
-// ============================================================================
 function compareValues(a, b) {
   if (a === undefined || a === null) a = "";
   if (b === undefined || b === null) b = "";
 
-  // If comparing dates (ISO string or Date object)
   if (typeof a === "string" && typeof b === "string") {
     const isDateA = !isNaN(Date.parse(a)) && (a.includes("-") || a.includes("/"));
     const isDateB = !isNaN(Date.parse(b)) && (b.includes("-") || b.includes("/"));
@@ -22,32 +12,17 @@ function compareValues(a, b) {
     }
   }
 
-  // If comparing numbers
   const numA = Number(a);
   const numB = Number(b);
   if (!isNaN(numA) && !isNaN(numB) && typeof a !== "boolean" && typeof b !== "boolean") {
     return numA < numB ? -1 : numA > numB ? 1 : 0;
   }
 
-  // Case-insensitive string comparison
   const strA = String(a).toLowerCase().trim();
   const strB = String(b).toLowerCase().trim();
   return strA.localeCompare(strB);
 }
 
-// ============================================================================
-// 2. SORTING ALGORITHMS (MERGE SORT - O(n log n))
-// ============================================================================
-
-/**
- * 2.1 General Merge Sort Algorithm
- * Divides the records recursively into two halves and merges them in sorted order.
- *
- * @param {Array<Object>} records - Array of records to sort
- * @param {string} field - Field name to sort by
- * @param {string} order - 'ASC' (increasing) or 'DESC' (decreasing)
- * @returns {Array<Object>} - Sorted array
- */
 export function mergeSort(records, field, order = "ASC") {
   if (!Array.isArray(records) || records.length <= 1) {
     return records ? [...records] : [];
@@ -60,9 +35,6 @@ export function mergeSort(records, field, order = "ASC") {
   return merge(left, right, field, order);
 }
 
-/**
- * Merges two sorted arrays based on the field and sorting order.
- */
 function merge(left, right, field, order) {
   const result = [];
   const isAsc = String(order).toUpperCase() !== "DESC";
@@ -103,38 +75,26 @@ function merge(left, right, field, order) {
   return result;
 }
 
-// 2.2 Sorting by Manager Name (A-Z or Z-A)
 export function sortByManagerName(records, order = "ASC") {
   return mergeSort(records, "manager_name", order);
 }
 
-// 2.3 Sorting by Date (Oldest to Newest or Newest to Oldest)
 export function sortByDate(records, order = "ASC") {
   return mergeSort(records, "date", order);
 }
 
-// 2.4 Sorting by Price (Lowest to Highest or Highest to Lowest)
 export function sortByPrice(records, order = "ASC") {
   return mergeSort(records, "price", order);
 }
 
-// 2.5 Sorting by Quantity (Lowest to Highest or Highest to Lowest)
 export function sortByQuantity(records, order = "ASC") {
   return mergeSort(records, "quantity", order);
 }
 
-// 2.6 Sorting by Timber Type (A-Z or Z-A)
 export function sortByTimberType(records, order = "ASC") {
   return mergeSort(records, "type", order);
 }
 
-// ============================================================================
-// 3. FILTERING ALGORITHMS (LINEAR FILTERING - O(n))
-// ============================================================================
-
-/**
- * 3.1 Filter In Stock: quantity > low_stock_threshold
- */
 export function filterInStock(records, threshold = 10) {
   const result = [];
   for (const record of records) {
@@ -147,9 +107,6 @@ export function filterInStock(records, threshold = 10) {
   return result;
 }
 
-/**
- * 3.2 Filter Out of Stock: quantity === 0
- */
 export function filterOutOfStock(records) {
   const result = [];
   for (const record of records) {
@@ -161,9 +118,6 @@ export function filterOutOfStock(records) {
   return result;
 }
 
-/**
- * 3.3 Filter Low Stock: quantity > 0 && quantity <= threshold
- */
 export function filterLowStock(records, threshold = 10) {
   const result = [];
   for (const record of records) {
@@ -176,9 +130,6 @@ export function filterLowStock(records, threshold = 10) {
   return result;
 }
 
-/**
- * 3.4 Filter Available Timber: available_quantity > 0
- */
 export function filterAvailable(records) {
   const result = [];
   for (const record of records) {
@@ -190,9 +141,6 @@ export function filterAvailable(records) {
   return result;
 }
 
-/**
- * 3.5 Filter Unavailable Timber: available_quantity === 0
- */
 export function filterUnavailable(records) {
   const result = [];
   for (const record of records) {
@@ -204,9 +152,6 @@ export function filterUnavailable(records) {
   return result;
 }
 
-/**
- * 3.6 Filter Pending Requests: request_status = "PENDING"
- */
 export function filterPending(records) {
   const result = [];
   for (const record of records) {
@@ -218,9 +163,6 @@ export function filterPending(records) {
   return result;
 }
 
-/**
- * 3.7 Filter Approved Requests: request_status = "APPROVED"
- */
 export function filterApproved(records) {
   const result = [];
   for (const record of records) {
@@ -232,9 +174,6 @@ export function filterApproved(records) {
   return result;
 }
 
-/**
- * 3.8 Filter Declined Requests: request_status = "DECLINED"
- */
 export function filterDeclined(records) {
   const result = [];
   for (const record of records) {
@@ -246,27 +185,12 @@ export function filterDeclined(records) {
   return result;
 }
 
-// ============================================================================
-// 4. SEARCHING ALGORITHMS (BINARY SEARCH - O(log n))
-// ============================================================================
-
-/**
- * 4.1 General Binary Search Algorithm
- * First sorts records using Merge Sort in ascending order, then applies
- * binary search to find all matching occurrences.
- *
- * @param {Array<Object>} records - Array of records
- * @param {string} field - Field to search in
- * @param {string|number} searchValue - Target value to match
- * @returns {Array<Object>} - All matching records, or empty array if none found
- */
 export function binarySearch(records, field, searchValue) {
   if (!Array.isArray(records) || records.length === 0) return [];
   if (searchValue === undefined || searchValue === null || String(searchValue).trim() === "") {
     return records;
   }
 
-  // Step 4: Sort records using Merge Sort in ascending order of selected field
   const sorted = mergeSort(records, field, "ASC");
   const target = String(searchValue).toLowerCase().trim();
 
@@ -278,7 +202,6 @@ export function binarySearch(records, field, searchValue) {
     const mid = Math.floor((low + high) / 2);
     const midVal = String(sorted[mid][field] ?? "").toLowerCase().trim();
 
-    // Check exact match or prefix match
     if (midVal === target || midVal.includes(target)) {
       matchIndex = mid;
       break;
@@ -290,12 +213,11 @@ export function binarySearch(records, field, searchValue) {
   }
 
   if (matchIndex === -1) {
-    return []; // Record Not Found
+    return [];
   }
 
-  // Step 9: Return ALL matching records (scan outward from mid)
   const matches = [];
-  // Scan backwards
+
   let left = matchIndex;
   while (left >= 0) {
     const val = String(sorted[left][field] ?? "").toLowerCase().trim();
@@ -306,7 +228,7 @@ export function binarySearch(records, field, searchValue) {
       break;
     }
   }
-  // Scan forwards
+
   let right = matchIndex + 1;
   while (right < sorted.length) {
     const val = String(sorted[right][field] ?? "").toLowerCase().trim();
@@ -321,56 +243,33 @@ export function binarySearch(records, field, searchValue) {
   return matches;
 }
 
-// 4.2 Search by Manager Name
 export function searchManagerName(records, name) {
   return binarySearch(records, "manager_name", name);
 }
 
-// 4.3 Search by Worker Name
 export function searchWorkerName(records, name) {
   return binarySearch(records, "worker_name", name);
 }
 
-// 4.4 Search by Warehouse Name
 export function searchWarehouseName(records, name) {
   return binarySearch(records, "warehouse", name);
 }
 
-// 4.5 Search by Address
 export function searchAddress(records, address) {
   return binarySearch(records, "address", address);
 }
 
-// 4.6 Search by Timber Name / Type
 export function searchTimberName(records, name) {
   return binarySearch(records, "type", name);
 }
 
-// 4.7 Search by Size
 export function searchSize(records, size) {
   return binarySearch(records, "size", size);
 }
 
-// ============================================================================
-// 1. MAIN ALGORITHM: TIMBER MANAGEMENT SYSTEM PIPELINE
-// ============================================================================
-/**
- * Executes the complete Main Algorithm:
- * 1. Start.
- * 2. Receive user request.
- * 3. Retrieve timber records.
- * 4. Check the operation selected by the user.
- * 5. If Sorting selected, execute Merge Sort.
- * 6. If Filtering selected, execute Linear Filtering.
- * 7. If Searching selected, execute Binary Search.
- * 8. Process selected operation.
- * 9. Display result.
- * 10. If no matching records found, return empty array with "No Records Found".
- */
 export function processTimberQuery(records, options = {}) {
   let result = Array.isArray(records) ? [...records] : [];
 
-  // Operation 1: Searching (Binary Search)
   if (options.search && options.search.trim() !== "") {
     if (options.searchField && options.searchField !== "all") {
       result = binarySearch(result, options.searchField, options.search);
@@ -390,7 +289,6 @@ export function processTimberQuery(records, options = {}) {
     }
   }
 
-  // Operation 2: Filtering (Linear Filtering)
   if (options.filter) {
     switch (options.filter.toLowerCase()) {
       case "in_stock":
@@ -425,7 +323,6 @@ export function processTimberQuery(records, options = {}) {
     }
   }
 
-  // Operation 3: Sorting (Merge Sort)
   if (options.sortField) {
     result = mergeSort(result, options.sortField, options.sortOrder || "ASC");
   }
@@ -437,37 +334,12 @@ export function processTimberQuery(records, options = {}) {
   };
 }
 
-// ============================================================================
-// 4. CONCURRENCY CONTROL: MUTEX LOCK (Mutual Exclusion)
-// ============================================================================
-
-/**
- * 4.1 Stock Mutex Lock Class
- *
- * Implements a Mutual Exclusion (Mutex) Lock per stock record ID.
- * Allows only one worker's request to update or allocate a particular
- * stock record at a time. Other requests must wait in a FIFO queue.
- *
- * Example:
- * If there are 20 units of timber in stock:
- * - Worker 1 requests 17 units (Acquires lock, 17 reserved, Lock released)
- * - Worker 2 requests 3 units  (Acquires lock, 3 reserved, Lock released)
- * - Worker 3 requests 20 units (Acquires lock, rejected because 17+3=20 already reserved, Lock released)
- * -> Only 20 units can be given / allocated (i.e. 17 and 3, or 20 only).
- */
 export class StockMutexLock {
   constructor() {
     this.locks = new Map();
     this.queueLengths = new Map();
   }
 
-  /**
-   * Acquire exclusive lock for a specific timber ID.
-   * If the lock is held, the caller waits asynchronously until it is released.
-   *
-   * @param {string|number} timberId - ID of timber record to lock
-   * @returns {Promise<() => void>} - Release callback function
-   */
   async acquire(timberId) {
     const key = String(timberId);
     this.queueLengths.set(key, (this.queueLengths.get(key) || 0) + 1);
@@ -498,13 +370,6 @@ export class StockMutexLock {
     };
   }
 
-  /**
-   * Execute critical section with automatic lock acquire and release.
-   *
-   * @param {string|number} timberId
-   * @param {() => Promise<any>} fn - Async function to run within the lock
-   * @returns {Promise<any>}
-   */
   async withLock(timberId, fn) {
     const unlock = await this.acquire(timberId);
     try {
@@ -514,20 +379,10 @@ export class StockMutexLock {
     }
   }
 
-  /**
-   * Check if a timber record is currently locked
-   * @param {string|number} timberId
-   * @returns {boolean}
-   */
   isLocked(timberId) {
     return (this.queueLengths.get(String(timberId)) || 0) > 0;
   }
 
-  /**
-   * Get number of waiting/active requests for a timber record
-   * @param {string|number} timberId
-   * @returns {number}
-   */
   getQueueLength(timberId) {
     return this.queueLengths.get(String(timberId)) || 0;
   }

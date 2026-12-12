@@ -5,7 +5,6 @@ import { h } from "../middleware/errorHandler.js";
 
 const router = Router();
 
-// FR1: Authentication & Access Control
 router.post("/login", h(authController.login));
 router.post("/auth/login", h(authController.login));
 

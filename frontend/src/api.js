@@ -1,17 +1,10 @@
-/**
- * API Service for Durga Timbers ERP Frontend
- * Bridges all Functional Requirements (FR1 - FR9) to the backend API.
- */
-
 const API_BASE = "http://localhost:5000/api";
 
-// Helper to get stored auth token safely
 export function getToken() {
   if (typeof localStorage === "undefined") return "";
   return localStorage.getItem("token") || "";
 }
 
-// Helper to get stored user object safely
 export function getCurrentUser() {
   if (typeof localStorage === "undefined") return null;
   const u = localStorage.getItem("user");
@@ -22,7 +15,6 @@ export function getCurrentUser() {
   }
 }
 
-// Core HTTP request handler with Bearer token injection
 async function request(endpoint, options = {}) {
   const token = getToken();
   const headers = {
@@ -48,9 +40,7 @@ async function request(endpoint, options = {}) {
 }
 
 export const api = {
-  // ==========================================
-  // FR1: Authentication & Role-Specific Login
-  // ==========================================
+
   async login(email, password) {
     const res = await request("/login", {
       method: "POST",
@@ -89,9 +79,6 @@ export const api = {
     return request("/me");
   },
 
-  // ==========================================
-  // FR2: Requests & Allocations
-  // ==========================================
   async requestAllocation(timber_id, qty) {
     return request("/requests", {
       method: "POST",
@@ -119,16 +106,10 @@ export const api = {
     return request(`/requests/${requestId}/reject`, { method: "POST" });
   },
 
-  // ==========================================
-  // FR3: Dashboard Statistics & Chart Data
-  // ==========================================
   async getDashboardStats() {
     return request("/dashboard");
   },
 
-  // ==========================================
-  // FR4: Search, View, Sort & Filter Timber Stock
-  // ==========================================
   async getTimber(filters = {}) {
     const params = new URLSearchParams();
     Object.entries(filters).forEach(([key, val]) => {
@@ -154,16 +135,10 @@ export const api = {
     });
   },
 
-  // ==========================================
-  // FR5: Transaction History
-  // ==========================================
   async getTransactions() {
     return request("/txns");
   },
 
-  // ==========================================
-  // FR6: Timber Wastage Management
-  // ==========================================
   async getMyAllocations() {
     return request("/allocations/mine");
   },
@@ -179,9 +154,6 @@ export const api = {
     return request("/wastage");
   },
 
-  // ==========================================
-  // FR7 & FR8: User Management
-  // ==========================================
   async getUsers() {
     return request("/users");
   },
@@ -198,9 +170,6 @@ export const api = {
     return request(`/users/${userId}${qs}`, { method: "DELETE" });
   },
 
-  // ==========================================
-  // FR9: Minimum Stock Notifications
-  // ==========================================
   async getNotifications() {
     return request("/notifications");
   },

@@ -77,7 +77,7 @@ body {
 
 #bi {
   flex: 1;
-  /* take all space between header and footer */
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -173,11 +173,6 @@ body {
   text-align: center;
 }
 
-/* #emailLabel,
-#passwordLabel {
-  display: flex;
-  margin-bottom: 10px;
-} */
 input[type="email"],
 input[type="password"] {
   padding: 5px;
@@ -217,7 +212,7 @@ input[type="password"] {
   width: 500px;
   padding-left: 31px;
   border: 1px solid #ccc;
-  
+
 }
 
 #stats2 {
@@ -311,7 +306,6 @@ td {
   box-sizing: border-box;
 }
 
-/* header */
 .opheader {
   display: flex;
   justify-content: space-between;
@@ -383,7 +377,6 @@ td {
   max-width: 100%;
 }
 
-
 .opstats {
   position: sticky;
   top: 20px;
@@ -412,7 +405,6 @@ td {
   color: #57534e;
 }
 
-/* section heading */
 .ophead {
   display: flex;
   justify-content: space-between;
@@ -434,7 +426,6 @@ td {
   margin: 0;
 }
 
-/* tables: override global table/th/td in index.css */
 .opscroll {
   width: 100%;
   max-width: 100%;
@@ -524,7 +515,7 @@ td {
   .opwho { display: none; }
   .ophead input { width: 130px; }
 }
-/* extra styles for Manager + Worker pages (uses OwnerPage.css too) */
+
 .rptabs { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
 .rptabs button {
   border: 1px solid rgb(22, 22, 22);

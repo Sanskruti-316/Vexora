@@ -5,7 +5,6 @@ import { notificationService } from "./services/notification.service.js";
 import apiRouter from "./routes/index.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 
-// Global process error handlers to prevent socket drops from crashing the server
 process.on("unhandledRejection", (reason) => {
   console.warn("Unhandled Rejection (handled safely):", reason?.message || reason);
 });
@@ -15,23 +14,18 @@ process.on("uncaughtException", (err) => {
 
 const app = express();
 
-// Standard Middlewares
 app.use(cors({ origin: true, credentials: true }));
 app.use(express.json());
 
-// API Routes
 app.use("/api", apiRouter);
 
-// Global Error Handler
 app.use(errorHandler);
 
-// Background low-stock monitoring daemon (runs every 60s)
 export async function checkLow(db) {
   return await notificationService.checkLowStock(db);
 }
 setInterval(() => checkLow().catch(console.error), 60000);
 
-// Server startup
 const PORT = process.env.PORT || 5000;
 
 export async function startServer() {
@@ -56,7 +50,6 @@ export async function startServer() {
   return server;
 }
 
-// Start server if executed directly
 if (process.argv[1] && (process.argv[1].endsWith("server.js") || process.argv[1].endsWith("server"))) {
   startServer();
 }

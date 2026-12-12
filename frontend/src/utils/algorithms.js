@@ -1,8 +1,3 @@
-/**
- * TIMBER MANAGEMENT SYSTEM ALGORITHMS (Frontend Client Utilities)
- * Merge Sort (O(n log n)), Linear Filtering (O(n)), and Binary Search (O(log n))
- */
-
 function compareValues(a, b) {
   if (a === undefined || a === null) a = "";
   if (b === undefined || b === null) b = "";
@@ -26,7 +21,6 @@ function compareValues(a, b) {
   return String(a).toLowerCase().trim().localeCompare(String(b).toLowerCase().trim());
 }
 
-// 2. MERGE SORT (O(n log n))
 export function mergeSort(records, field, order = "ASC") {
   if (!Array.isArray(records) || records.length <= 1) {
     return records ? [...records] : [];
@@ -61,7 +55,6 @@ function merge(left, right, field, order) {
   return result;
 }
 
-// 3. LINEAR FILTERING (O(n))
 export function filterInStock(records, threshold = 10) {
   return records.filter((r) => Number(r.quantity ?? r.qty ?? 0) >= Number(r.min ?? threshold));
 }
@@ -98,7 +91,6 @@ export function filterDeclined(records) {
   return records.filter((r) => ["DECLINED", "REJECTED"].includes(String(r.status ?? "").toUpperCase()));
 }
 
-// 4. BINARY SEARCH (O(log n) with O(n log n) Merge Sort preparation)
 export function binarySearch(records, field, searchValue) {
   if (!Array.isArray(records) || records.length === 0) return [];
   if (!searchValue || String(searchValue).trim() === "") return records;
@@ -142,7 +134,6 @@ export function binarySearch(records, field, searchValue) {
   return matches;
 }
 
-// 1. MAIN ALGORITHM PIPELINE
 export function processTimberQuery(records, options = {}) {
   let result = Array.isArray(records) ? [...records] : [];
 
@@ -208,24 +199,6 @@ export function processTimberQuery(records, options = {}) {
   };
 }
 
-// ============================================================================
-// 4. CONCURRENCY CONTROL: MUTEX LOCK (Mutual Exclusion)
-// ============================================================================
-
-/**
- * 4.1 Stock Mutex Lock Class
- *
- * Implements a Mutual Exclusion (Mutex) Lock per stock record ID.
- * Allows only one worker's request to update or allocate a particular
- * stock record at a time. Other requests must wait in a FIFO queue.
- *
- * Example:
- * If there are 20 units of timber in stock:
- * - Worker 1 requests 17 units (Acquires lock, 17 reserved, Lock released)
- * - Worker 2 requests 3 units  (Acquires lock, 3 reserved, Lock released)
- * - Worker 3 requests 20 units (Acquires lock, rejected because 17+3=20 already reserved, Lock released)
- * -> Only 20 units can be given / allocated (i.e. 17 and 3, or 20 only).
- */
 export class StockMutexLock {
   constructor() {
     this.locks = new Map();

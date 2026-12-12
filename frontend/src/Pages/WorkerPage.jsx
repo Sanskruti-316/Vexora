@@ -18,7 +18,6 @@ export default function WorkerPage({ onsignout, name = 'Worker' }) {
     const [msg, setMsg] = useState({ text: '', type: '' });
     const [loading, setLoading] = useState(false);
 
-    // Request forms state
     const [aId, setAId] = useState('');
     const [aQty, setAQty] = useState('');
     const [nType, setNType] = useState('');
@@ -26,14 +25,12 @@ export default function WorkerPage({ onsignout, name = 'Worker' }) {
     const [nQty, setNQty] = useState('');
     const [nPrice, setNPrice] = useState('');
 
-    // Wastage form state
     const [selectedAllocId, setSelectedAllocId] = useState('');
     const [wQty, setWQty] = useState('');
     const [wWhy, setWWhy] = useState('');
     const [submittingWastage, setSubmittingWastage] = useState(false);
     const [submittingReq, setSubmittingReq] = useState(false);
 
-    // Load data from live backend
     const loadData = async () => {
         setLoading(true);
         try {
@@ -58,7 +55,6 @@ export default function WorkerPage({ onsignout, name = 'Worker' }) {
         loadData();
     }, []);
 
-    // Worker sends allocation request
     const sendAllocation = async (e) => {
         e.preventDefault();
         if (submittingReq) return;
@@ -92,7 +88,6 @@ export default function WorkerPage({ onsignout, name = 'Worker' }) {
         }
     };
 
-    // Worker sends add timber request
     const sendAdd = async (e) => {
         e.preventDefault();
         if (submittingReq) return;
@@ -146,7 +141,6 @@ export default function WorkerPage({ onsignout, name = 'Worker' }) {
         }
     };
 
-    // Worker records wastage for timber allocated to them
     const selectedAllocation = myAllocations.find(
         (a) => String(a.allocation_id || a.id) === String(selectedAllocId)
     );
@@ -205,7 +199,6 @@ export default function WorkerPage({ onsignout, name = 'Worker' }) {
             setWQty('');
             setWWhy('');
 
-            // Reload allocations, stock, and wastage history
             const [tData, wData, allocData] = await Promise.all([
                 api.getTimber(),
                 api.getWastage(),
@@ -269,7 +262,6 @@ export default function WorkerPage({ onsignout, name = 'Worker' }) {
                 </aside>
 
                 <div className="opcontent">
-                    {/* Navigation Tabs */}
                     <div className="rptabs" style={{ marginBottom: '20px' }}>
                         {tabs.map(([k, label]) => (
                             <button
@@ -301,14 +293,11 @@ export default function WorkerPage({ onsignout, name = 'Worker' }) {
                         </div>
                     )}
 
-                    {/* Inventory Tab */}
                     {tab === 'inventory' && <InventoryTable timber={timber} />}
 
-                    {/* Requests Tab */}
                     {tab === 'requests' && (
                         <>
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px', marginBottom: '30px' }}>
-                                {/* Allocation Request Form */}
                                 <form className="rpform" onSubmit={sendAllocation} style={{ margin: 0 }}>
                                     <h3>Request Stored Timber Allocation</h3>
                                     <p style={{ fontSize: '13px', color: '#64748b', marginBottom: '12px' }}>
@@ -335,7 +324,6 @@ export default function WorkerPage({ onsignout, name = 'Worker' }) {
                                     </button>
                                 </form>
 
-                                {/* Add Timber Request Form */}
                                 <form className="rpform" onSubmit={sendAdd} style={{ margin: 0 }} autoComplete="off">
                                     <h3>Request Add New Timber Stock</h3>
                                     <p style={{ fontSize: '13px', color: '#64748b', marginBottom: '12px' }}>
@@ -429,14 +417,12 @@ export default function WorkerPage({ onsignout, name = 'Worker' }) {
                         </>
                     )}
 
-                    {/* Wastage Tab */}
                     {tab === 'wastage' && (
                         <div className="wastage-management-section">
                             <div className="ophead">
                                 <h2>Timber Wastage Management</h2>
                             </div>
 
-                            {/* Section 1: Overview of What Was Allocated to this Worker */}
                             <div
                                 style={{
                                     background: '#ffffff',
@@ -521,7 +507,6 @@ export default function WorkerPage({ onsignout, name = 'Worker' }) {
                                 )}
                             </div>
 
-                            {/* Section 2: Record Wastage Form Against Allocated Timber */}
                             {myAllocations.length > 0 && (
                                 <div
                                     style={{
@@ -645,7 +630,6 @@ export default function WorkerPage({ onsignout, name = 'Worker' }) {
                                 </div>
                             )}
 
-                            {/* Section 3: Wastage History Accounting Table */}
                             <div className="ophead">
                                 <h3>Logged Wastage Accounting History ({wastageList.length})</h3>
                             </div>

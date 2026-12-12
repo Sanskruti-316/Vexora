@@ -147,11 +147,11 @@ export const wastageRepo = {
   async getWastageLogs({ isWorker, userId, targetOwnerId }) {
     if (pool.hasEnterpriseSchema) {
       let sql = `
-        SELECT w.wastage_id as id, w.recorded_at::date::text as date, 
+        SELECT w.wastage_id as id, w.recorded_at::date::text as date,
                coalesce(tt.type_name, 'Timber') as type,
                coalesce(t.width::float || 'x' || t.length::float || ' ft', 'Standard') as size,
-               w.quantity as qty, w.reason, u.name as worker_name 
-        FROM wastage w 
+               w.quantity as qty, w.reason, u.name as worker_name
+        FROM wastage w
         LEFT JOIN allocation_request ar ON ar.allocation_id = w.allocation_id
         LEFT JOIN timber t ON t.timber_id = ar.timber_id
         LEFT JOIN timber_type tt ON tt.type_id = t.type_id
@@ -178,9 +178,9 @@ export const wastageRepo = {
     }
 
     let sql = `
-      SELECT w.id, w.date, t.type, t.size, w.qty, w.reason, u.name as worker_name 
-      FROM wastage w 
-      JOIN timber t ON t.id = w.timber_id 
+      SELECT w.id, w.date, t.type, t.size, w.qty, w.reason, u.name as worker_name
+      FROM wastage w
+      JOIN timber t ON t.id = w.timber_id
       JOIN users u ON u.id = w.worker_id
     `;
     const params = [];

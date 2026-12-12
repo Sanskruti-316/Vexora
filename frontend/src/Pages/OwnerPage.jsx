@@ -20,7 +20,7 @@ const consolidateStockByType = (items = []) => {
 };
 
 export default function OwnerPage({ onsignout }) {
-    const [tab, setTab] = useState('analytics'); // 'analytics' | 'inventory' | 'users' | 'txns'
+    const [tab, setTab] = useState('analytics');
     const [stats, setStats] = useState(null);
     const [users, setUsers] = useState([]);
     const [timber, setTimber] = useState([]);
@@ -28,15 +28,13 @@ export default function OwnerPage({ onsignout }) {
     const [loading, setLoading] = useState(false);
     const [msg, setMsg] = useState({ text: '', type: '' });
 
-    // Add User Form state
     const [uName, setUName] = useState('');
     const [uEmail, setUEmail] = useState('');
     const [uPhone, setUPhone] = useState('');
     const [uWarehouse, setUWarehouse] = useState('');
     const [uPassword, setUPassword] = useState('');
-    const [uRole, setURole] = useState('manager'); // 'manager' | 'worker'
+    const [uRole, setURole] = useState('manager');
 
-    // Load initial data
     const loadAllData = async () => {
         setLoading(true);
         try {
@@ -61,7 +59,6 @@ export default function OwnerPage({ onsignout }) {
         loadAllData();
     }, []);
 
-    // Owner creates a manager or worker account
     const handleAddUser = async (e) => {
         e.preventDefault();
         setMsg({ text: '', type: '' });
@@ -126,7 +123,6 @@ export default function OwnerPage({ onsignout }) {
         }
     };
 
-    // Owner deletes a manager or worker account
     const handleDeleteUser = async (userId, userName, role) => {
         if (!window.confirm(`Are you sure you want to delete ${role} '${userName}'?`)) return;
         try {
@@ -141,7 +137,6 @@ export default function OwnerPage({ onsignout }) {
     const managers = users.filter((u) => u.role === 'manager').sort((a, b) => Number(a.id) - Number(b.id));
     const workers = users.filter((u) => u.role === 'worker').sort((a, b) => Number(a.id) - Number(b.id));
 
-    // Chart calculations
     const rawStockSource = (stats?.stockByType && stats.stockByType.length > 0) ? stats.stockByType : timber;
     const stockItems = consolidateStockByType(rawStockSource);
     const totalQty = stockItems.reduce((acc, s) => acc + Number(s.qty || 0), 0);
@@ -179,7 +174,6 @@ export default function OwnerPage({ onsignout }) {
             </header>
 
             <main className="opmain">
-                {/* Real-time KPI Statistics Bar */}
                 <aside className="opstats">
                     <div className="opstat">
                         <div className="opnum">{stats?.totals?.types ?? timber.length}</div>
@@ -212,7 +206,6 @@ export default function OwnerPage({ onsignout }) {
                 </aside>
 
                 <div className="opcontent">
-                    {/* Navigation Tabs */}
                     <div className="rptabs" style={{ marginBottom: '20px' }}>
                         {tabs.map(([k, label]) => (
                             <button
@@ -244,7 +237,6 @@ export default function OwnerPage({ onsignout }) {
                         </div>
                     )}
 
-                    {/* Charts Tab */}
                     {tab === 'analytics' && (
                         <div className="analytics-section">
                             <div className="ophead">
@@ -254,7 +246,6 @@ export default function OwnerPage({ onsignout }) {
                                 </button>
                             </div>
 
-                            {/* Chart 1: Stock Quantity Distribution by Timber Type */}
                             <div
                                 style={{
                                     background: '#ffffff',
@@ -304,7 +295,6 @@ export default function OwnerPage({ onsignout }) {
                                 </div>
                             </div>
 
-                            {/* Chart 2: Inventory Value Distribution by Species */}
                             <div
                                 style={{
                                     background: '#ffffff',
@@ -353,7 +343,6 @@ export default function OwnerPage({ onsignout }) {
                                 </div>
                             </div>
 
-                            {/* Chart 3: Request Status Graphical Breakdown */}
                             <div
                                 style={{
                                     background: '#ffffff',
@@ -394,17 +383,14 @@ export default function OwnerPage({ onsignout }) {
                         </div>
                     )}
 
-                    {/* Timber Stock Tab */}
                     {tab === 'inventory' && <InventoryTable timber={timber} />}
 
-                    {/* Users Management Tab */}
                     {tab === 'users' && (
                         <div className="users-management-section">
                             <div className="ophead">
                                 <h2>Account Management</h2>
                             </div>
 
-                            {/* Add Account Form */}
                             <div
                                 style={{
                                     background: '#ffffff',
@@ -633,7 +619,6 @@ export default function OwnerPage({ onsignout }) {
                                 </form>
                             </div>
 
-                            {/* Managers Table with Delete Action */}
                             <div className="ophead" style={{ marginTop: '20px' }}>
                                 <h3>Warehouse Managers ({managers.length})</h3>
                             </div>
@@ -687,7 +672,6 @@ export default function OwnerPage({ onsignout }) {
                                 </table>
                             </div>
 
-                            {/* Workers Table with Delete Action */}
                             <div className="ophead">
                                 <h3>Mill Workers ({workers.length})</h3>
                             </div>
@@ -739,7 +723,6 @@ export default function OwnerPage({ onsignout }) {
                         </div>
                     )}
 
-                    {/* Transactions History Tab */}
                     {tab === 'txns' && (
                         <>
                             <div className="ophead">

@@ -47,21 +47,21 @@ async function main() {
     const ownerToken = ownerRes.data.token;
     const mgrToken = mgrRes.data.token;
     const wkrToken = wkrRes.data.token;
-    console.log("✓ FR1 Passed: Owner, Manager, and Worker logged in with role tokens.");
+    console.log("[PASS] FR1 Passed: Owner, Manager, and Worker logged in with role tokens.");
 
     console.log("\n=== 2. Testing FR3: Inventory Statistics for Graphical Dashboard ===");
     const dash = await api("/dashboard", { token: mgrToken });
     if (!dash.ok || !dash.data.stockByType || !dash.data.totals) {
       throw new Error("FR3 Failed to get dashboard statistics");
     }
-    console.log("✓ FR3 Passed: Dashboard data retrieved:", dash.data.totals);
+    console.log("[PASS] FR3 Passed: Dashboard data retrieved:", dash.data.totals);
 
     console.log("\n=== 3. Testing FR4: Timber Search, View, Sort & Filter ===");
     const filterRes = await api("/timber?search=Teak&sort=qty&order=desc&avail=in", { token: wkrToken });
     if (!filterRes.ok || filterRes.data.length === 0) {
       throw new Error("FR4 Failed to search/filter timber stock");
     }
-    console.log(`✓ FR4 Passed: Filtered timber stock (${filterRes.data.length} item(s) found).`);
+    console.log(`[PASS] FR4 Passed: Filtered timber stock (${filterRes.data.length} item(s) found).`);
 
     console.log("\n=== 4. Testing FR2: Worker Allocation Request & Manager Accept ===");
     const teak = filterRes.data[0];
@@ -81,14 +81,14 @@ async function main() {
       token: mgrToken,
     });
     if (!acceptRes.ok) throw new Error("FR2 Failed to accept request");
-    console.log("✓ FR2 Passed: Worker requested allocation and Manager accepted it.");
+    console.log("[PASS] FR2 Passed: Worker requested allocation and Manager accepted it.");
 
     console.log("\n=== 5. Testing FR5: View Transaction History ===");
     const txns = await api("/txns", { token: ownerToken });
     if (!txns.ok || txns.data.length === 0) {
       throw new Error("FR5 Failed to fetch transaction history");
     }
-    console.log(`✓ FR5 Passed: ${txns.data.length} transaction entries retrieved for Owner/Manager.`);
+    console.log(`[PASS] FR5 Passed: ${txns.data.length} transaction entries retrieved for Owner/Manager.`);
 
     console.log("\n=== 6. Testing FR6: Worker Records Timber Wastage ===");
     const wasteRes = await api("/wastage", {
@@ -97,7 +97,7 @@ async function main() {
       body: { timber_id: teak.id, qty: 1, reason: "Rotten knot" },
     });
     if (!wasteRes.ok) throw new Error("FR6 Failed to record timber wastage");
-    console.log("✓ FR6 Passed: Worker recorded timber wastage and deducted stock.");
+    console.log("[PASS] FR6 Passed: Worker recorded timber wastage and deducted stock.");
 
     console.log("\n=== 7. Testing FR7: Owner Adds & Deletes Manager/Worker ===");
     const newMgrEmail = `newmgr_${Date.now()}@example.com`;
@@ -112,7 +112,7 @@ async function main() {
     const foundMgr = usersList.data.find((u) => u.email === newMgrEmail);
     const delMgr = await api(`/users/${foundMgr.id}`, { method: "DELETE", token: ownerToken });
     if (!delMgr.ok) throw new Error("FR7 Failed to delete manager");
-    console.log("✓ FR7 Passed: Owner successfully added and deleted manager account.");
+    console.log("[PASS] FR7 Passed: Owner successfully added and deleted manager account.");
 
     console.log("\n=== 8. Testing FR8: Manager Adds & Removes Worker ===");
     const newWkrEmail = `newwkr_${Date.now()}@example.com`;
@@ -127,14 +127,14 @@ async function main() {
     const foundWkr = wkrList.data.find((u) => u.email === newWkrEmail);
     const delWkr = await api(`/users/${foundWkr.id}`, { method: "DELETE", token: mgrToken });
     if (!delWkr.ok) throw new Error("FR8 Failed to delete worker");
-    console.log("✓ FR8 Passed: Manager successfully added and removed worker account.");
+    console.log("[PASS] FR8 Passed: Manager successfully added and removed worker account.");
 
     console.log("\n=== 9. Testing FR9: Low Stock Notifications ===");
     const notifs = await api("/notifications", { token: mgrToken });
     if (!notifs.ok || notifs.data.length === 0) {
       throw new Error("FR9 Failed: Expected low stock notifications");
     }
-    console.log(`✓ FR9 Passed: Manager received notification: "${notifs.data[0].message}"`);
+    console.log(`[PASS] FR9 Passed: Manager received notification: "${notifs.data[0].message}"`);
 
     console.log("\n=======================================================");
     console.log("ALL FUNCTIONAL REQUIREMENTS (FR1 - FR9) FULLY VERIFIED!");

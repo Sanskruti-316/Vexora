@@ -16,7 +16,6 @@ function App() {
     return typeof localStorage !== 'undefined' ? localStorage.getItem('currentScreen') || 'landing' : 'landing';
   });
 
-  // Keep screen state persistent across browser refreshes
   useEffect(() => {
     if (typeof localStorage !== 'undefined') {
       localStorage.setItem('currentScreen', screen);

@@ -10,7 +10,7 @@ export const requestService = {
     const qty = posInt(qtyInput, "Requested quantity must be greater than zero");
 
     if (kind === "allocate") {
-      // Enforce Mutex Lock for this timber record to serialize allocation requests and prevent race conditions
+
       return await stockMutex.withLock(timber_id, async () => {
         const item = await timberRepo.findTimberById(timber_id);
         if (!item) {
@@ -110,7 +110,6 @@ export const requestService = {
         throw err;
       }
 
-      // Verify workforce tenancy: 2 owners should not manage same managers and workers
       const actorOwnerId = await requestRepo.getActorOwnerId(user.id, user.role, client);
       if (actorOwnerId && reqItem.worker_owner_id && Number(actorOwnerId) !== Number(reqItem.worker_owner_id)) {
         const err = new Error("Permission denied: this request belongs to another owner's workforce.");

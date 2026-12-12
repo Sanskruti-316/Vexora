@@ -19,9 +19,9 @@ export const timberRepo = {
 
   async findTimberById(timberId, client = pool, forUpdate = false) {
     const sql = pool.hasEnterpriseSchema
-      ? `SELECT t.*, tt.type_name as type, t.quantity as qty, (t.width::float || 'x' || t.length::float || ' ft') as size 
-         FROM timber t 
-         JOIN timber_type tt ON tt.type_id = t.type_id 
+      ? `SELECT t.*, tt.type_name as type, t.quantity as qty, (t.width::float || 'x' || t.length::float || ' ft') as size
+         FROM timber t
+         JOIN timber_type tt ON tt.type_id = t.type_id
          WHERE t.timber_id = $1 ${forUpdate ? "FOR UPDATE" : ""}`
       : `SELECT * FROM timber WHERE id = $1 ${forUpdate ? "FOR UPDATE" : ""}`;
     const { rows } = await client.query(sql, [timberId]);
@@ -105,9 +105,9 @@ export const timberRepo = {
       pool.query("SELECT status, COUNT(*) as count FROM requests GROUP BY status"),
       pool.query("SELECT date, kind, SUM(qty) as qty FROM txns GROUP BY date, kind ORDER BY date DESC LIMIT 30"),
       pool.query(`
-        SELECT t.type, COALESCE(SUM(w.qty), 0) as wasted_qty 
-        FROM wastage w 
-        JOIN timber t ON t.id = w.timber_id 
+        SELECT t.type, COALESCE(SUM(w.qty), 0) as wasted_qty
+        FROM wastage w
+        JOIN timber t ON t.id = w.timber_id
         GROUP BY t.type
       `),
     ]);

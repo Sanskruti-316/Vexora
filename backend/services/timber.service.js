@@ -15,13 +15,11 @@ export const timberService = {
   async getTimberInventory(q = {}) {
     let records = await timberRepo.fetchAllRecords();
 
-    // Searching: Binary Search algorithm
     if (q.search && q.search.trim() !== "") {
       const field = q.searchField || (records[0]?.type ? "type" : "size");
       records = binarySearch(records, field, q.search);
     }
 
-    // Filtering: Linear Filtering algorithm
     if (q.avail) {
       if (q.avail === "in" || q.avail === "in_stock") {
         records = filterInStock(records);
@@ -36,7 +34,6 @@ export const timberService = {
       }
     }
 
-    // Sorting: Merge Sort algorithm
     const sortField = q.sort || "type";
     const sortOrder = String(q.order || "ASC").toUpperCase() === "DESC" ? "DESC" : "ASC";
     records = mergeSort(records, sortField, sortOrder);

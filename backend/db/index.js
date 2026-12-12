@@ -33,7 +33,6 @@ if (usePostgres) {
   }
 }
 
-// Fallback to SQLite if PostgreSQL is unavailable
 if (!poolInstance) {
   const { DatabaseSync } = await import("node:sqlite");
   const dbPath = path.join(__dirname, "..", "timbers.db");
@@ -189,10 +188,9 @@ export async function initDb() {
         SELECT worker_id as id, name, email, phone, password_hash, 'worker'::varchar as role, is_active, address, owner_id, manager_id FROM worker WHERE is_active = true;
       `);
 
-      // Compatibility views requests and txns over the official schema
       await pool.query(`
         CREATE OR REPLACE VIEW requests AS
-        SELECT 
+        SELECT
           ('alloc_' || ar.allocation_id)::varchar as id,
           ar.allocation_id as raw_id,
           'allocate'::varchar as kind,
@@ -208,14 +206,14 @@ export async function initDb() {
         JOIN timber t ON t.timber_id = ar.timber_id
         JOIN timber_type tt ON tt.type_id = t.type_id
         UNION ALL
-        SELECT 
+        SELECT
           ('add_' || atr.request_id)::varchar as id,
           atr.request_id as raw_id,
           'add'::varchar as kind,
           atr.worker_id,
           NULL::bigint as timber_id,
           tt.type_name as type,
-          CASE 
+          CASE
             WHEN atr.timber_code ~* '\\s*ft$' THEN atr.timber_code
             ELSE (atr.timber_code || ' ft')
           END::varchar as size,
@@ -229,7 +227,7 @@ export async function initDb() {
         ALTER TABLE stock_transaction ADD COLUMN IF NOT EXISTS performed_by TEXT;
 
         CREATE OR REPLACE VIEW txns AS
-        SELECT 
+        SELECT
           st.txn_id as id,
           st.txn_time::date as date,
           st.txn_type as kind,
@@ -248,7 +246,6 @@ export async function initDb() {
   }
 }
 
-// Export repository bundle
 export * from "./auth.repo.js";
 export * from "./timber.repo.js";
 export * from "./request.repo.js";

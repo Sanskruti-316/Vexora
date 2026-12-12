@@ -16,7 +16,6 @@ export default function InventoryTable({ timber = [] }) {
     const [sortOrder, setSortOrder] = useState('ASC');
     const [avail, setAvail] = useState('all');
 
-    // Execute Main Algorithm (Search: Binary Search -> Filter: Linear -> Sort: Merge Sort)
     const { records: rows, message } = processTimberQuery(timber, {
         search,
         searchField: 'all',

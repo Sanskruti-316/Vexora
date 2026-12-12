@@ -38,13 +38,11 @@ export default function ManagerPage({ onsignout }) {
     const [msg, setMsg] = useState({ text: '', type: '' });
     const [loading, setLoading] = useState(false);
 
-    // Add Worker state
     const [wName, setWName] = useState('');
     const [wEmail, setWEmail] = useState('');
     const [wPhone, setWPhone] = useState('');
     const [wPassword, setWPassword] = useState('');
 
-    // Fetch data from backend
     const loadAll = async () => {
         setLoading(true);
         try {
@@ -75,7 +73,6 @@ export default function ManagerPage({ onsignout }) {
         loadAll();
     }, []);
 
-    // Manager accepts a worker request (allocate or add)
     const handleAccept = async (reqItem) => {
         setMsg({ text: '', type: '' });
         try {
@@ -93,7 +90,6 @@ export default function ManagerPage({ onsignout }) {
         }
     };
 
-    // Manager rejects a request
     const handleReject = async (reqItemOrId) => {
         setMsg({ text: '', type: '' });
         const isObj = reqItemOrId && typeof reqItemOrId === 'object';
@@ -113,7 +109,6 @@ export default function ManagerPage({ onsignout }) {
         }
     };
 
-    // Manager adds a worker account
     const handleAddWorker = async (e) => {
         e.preventDefault();
         setMsg({ text: '', type: '' });
@@ -164,7 +159,6 @@ export default function ManagerPage({ onsignout }) {
         }
     };
 
-    // Manager removes a worker account
     const handleRemoveWorker = async (workerId, workerName) => {
         if (!window.confirm(`Are you sure you want to remove worker '${workerName}'?`)) return;
         try {
@@ -176,11 +170,9 @@ export default function ManagerPage({ onsignout }) {
         }
     };
 
-    // Low stock items
     const low = timber.filter((t) => Number(t.qty ?? t.quantity ?? 0) <= Number(t.min ?? t.min_stock_level ?? 10));
     const pending = requests.filter((r) => String(r.status).toUpperCase() === 'PENDING');
 
-    // Chart calculations
     const rawStockSource = (stats?.stockByType && stats.stockByType.length > 0) ? stats.stockByType : timber;
     const stockItems = consolidateStockByType(rawStockSource);
     const totalQty = stockItems.reduce((acc, s) => acc + Number(s.qty || 0), 0);
@@ -221,7 +213,6 @@ export default function ManagerPage({ onsignout }) {
             </header>
 
             <main className="opmain">
-                {/* Stats Side Bar */}
                 <aside className="opstats">
                     <div className="opstat">
                         <div className="opnum">{timber.length}</div>
@@ -252,7 +243,6 @@ export default function ManagerPage({ onsignout }) {
                 </aside>
 
                 <div className="opcontent">
-                    {/* Low Stock Notification Banner */}
                     {low.length > 0 && (
                         <div className="rpalert" style={{ marginBottom: '15px' }}>
                             <strong>Low Stock Warning:</strong>{' '}
@@ -262,7 +252,6 @@ export default function ManagerPage({ onsignout }) {
                         </div>
                     )}
 
-                    {/* Navigation Tabs */}
                     <div className="rptabs" style={{ marginBottom: '20px' }}>
                         {tabs.map(([k, label]) => (
                             <button
@@ -294,10 +283,8 @@ export default function ManagerPage({ onsignout }) {
                         </div>
                     )}
 
-                    {/* Timber Inventory Tab */}
                     {tab === 'inventory' && <InventoryTable timber={timber} />}
 
-                    {/* Charts Tab */}
                     {tab === 'charts' && (
                         <div className="charts-section">
                             <div className="ophead">
@@ -307,7 +294,6 @@ export default function ManagerPage({ onsignout }) {
                                 </button>
                             </div>
 
-                            {/* Chart 1: Stock Quantity by Timber Species */}
                             <div
                                 style={{
                                     background: '#ffffff',
@@ -357,7 +343,6 @@ export default function ManagerPage({ onsignout }) {
                                 </div>
                             </div>
 
-                            {/* Chart 2: Inventory Valuation Chart */}
                             <div
                                 style={{
                                     background: '#ffffff',
@@ -406,7 +391,6 @@ export default function ManagerPage({ onsignout }) {
                                 </div>
                             </div>
 
-                            {/* Chart 3: Requests Distribution */}
                             <div
                                 style={{
                                     background: '#ffffff',
@@ -447,7 +431,6 @@ export default function ManagerPage({ onsignout }) {
                         </div>
                     )}
 
-                    {/* Requests Tab */}
                     {tab === 'requests' && (
                         <>
                             <div className="ophead">
@@ -516,7 +499,6 @@ export default function ManagerPage({ onsignout }) {
                         </>
                     )}
 
-                    {/* Workers Management Tab */}
                     {tab === 'workers' && (
                         <>
                             <div className="ophead">
@@ -603,7 +585,6 @@ export default function ManagerPage({ onsignout }) {
                         </>
                     )}
 
-                    {/* Wastage Log Tab */}
                     {tab === 'wastage' && (
                         <>
                             <div className="ophead">
@@ -649,7 +630,6 @@ export default function ManagerPage({ onsignout }) {
                         </>
                     )}
 
-                    {/* Transaction History Tab */}
                     {tab === 'txns' && (
                         <>
                             <div className="ophead">

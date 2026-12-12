@@ -5,12 +5,10 @@ export default function LandingPage({onnavtologin}) {
         <>
             <div id="head">
                 <div id="two">
-                    {/* <div id="hone"> */}
 
                         <div id="symbol">DT</div>
                         <div id="name1"><div id="name3">Durga </div><div id="name2">Timbers</div></div>
-                    
-                    {/* </div> */}
+
                 </div>
                 <div id="three">
                     <button id="sigin" onClick={onnavtologin} >Sign In</button>
