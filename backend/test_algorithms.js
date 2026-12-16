@@ -29,7 +29,7 @@ function assert(condition, message) {
   }
 }
 
-console.log("=== VERIFYING COMPLETE ALGORITHMS SPECIFICATION ===\n");
+console.log("Running algorithm tests\n");
 
 const timberRecords = [
   { id: 1, type: "Teak", size: "2x4", quantity: 50, price: 850, date: "2026-11-01", min_stock_level: 45, warehouse: "Warehouse A", manager_name: "Amit Desai", address: "Gokul Road" },
@@ -47,103 +47,103 @@ const requestRecords = [
   { id: 104, worker_name: "Sneha Hegde", type: "Oak", request_status: "PENDING" },
 ];
 
-console.log("--> Testing 2. Sorting Algorithms (Merge Sort)");
+console.log("Sorting (Merge Sort)");
 
 const sortedByMgrAsc = sortByManagerName(timberRecords, "ASC");
 assert(sortedByMgrAsc[0].manager_name === "Amit Desai", "Sort by Manager Name ASC");
 const sortedByMgrDesc = sortByManagerName(timberRecords, "DESC");
 assert(sortedByMgrDesc[0].manager_name === "Priya Rao", "Sort by Manager Name DESC");
-console.log("[PASS] 2.2 Sort by Manager Name: Verified (A-Z and Z-A)");
+console.log("ok: sort by manager name");
 
 const sortedByDateAsc = sortByDate(timberRecords, "ASC");
 assert(sortedByDateAsc[0].date === "2026-11-01", "Sort by Date Oldest first");
 const sortedByDateDesc = sortByDate(timberRecords, "DESC");
 assert(sortedByDateDesc[0].date === "2026-11-06", "Sort by Date Newest first");
-console.log("[PASS] 2.3 Sort by Date: Verified (Oldest to Newest / Newest to Oldest)");
+console.log("ok: sort by date");
 
 const sortedByPriceAsc = sortByPrice(timberRecords, "ASC");
 assert(sortedByPriceAsc[0].price === 300, "Sort by Price Lowest");
 const sortedByPriceDesc = sortByPrice(timberRecords, "DESC");
 assert(sortedByPriceDesc[0].price === 850, "Sort by Price Highest");
-console.log("[PASS] 2.4 Sort by Price: Verified (Lowest to Highest / Highest to Lowest)");
+console.log("ok: sort by price");
 
 const sortedByQtyAsc = sortByQuantity(timberRecords, "ASC");
 assert(sortedByQtyAsc[0].quantity === 0, "Sort by Qty Lowest");
 const sortedByQtyDesc = sortByQuantity(timberRecords, "DESC");
 assert(sortedByQtyDesc[0].quantity === 80, "Sort by Qty Highest");
-console.log("[PASS] 2.5 Sort by Quantity: Verified (Lowest to Highest / Highest to Lowest)");
+console.log("ok: sort by quantity");
 
 const sortedByTypeAsc = sortByTimberType(timberRecords, "ASC");
 assert(sortedByTypeAsc[0].type === "Bamboo", "Sort by Type A-Z");
 const sortedByTypeDesc = sortByTimberType(timberRecords, "DESC");
 assert(sortedByTypeDesc[0].type === "Teak", "Sort by Type Z-A");
-console.log("[PASS] 2.6 Sort by Timber Type: Verified (A-Z and Z-A)");
+console.log("ok: sort by timber type");
 
-console.log("\n--> Testing 3. Filtering Algorithms (Linear Filtering)");
+console.log("\nFiltering (Linear)");
 
 const inStock = filterInStock(timberRecords);
 assert(inStock.every((r) => r.quantity > r.min_stock_level), "Filter In Stock");
-console.log(`[PASS] 3.1 Filter In Stock: ${inStock.length} items found`);
+console.log(`ok: in stock (${inStock.length})`);
 
 const outStock = filterOutOfStock(timberRecords);
 assert(outStock.length === 1 && outStock[0].type === "Bamboo", "Filter Out of Stock");
-console.log("[PASS] 3.2 Filter Out of Stock: 1 item found (Bamboo, qty: 0)");
+console.log("ok: out of stock (1)");
 
 const lowStock = filterLowStock(timberRecords);
 assert(lowStock.every((r) => r.quantity > 0 && r.quantity <= r.min_stock_level), "Filter Low Stock");
-console.log(`[PASS] 3.3 Filter Low Stock: ${lowStock.length} items found (Pine, Oak)`);
+console.log(`ok: low stock (${lowStock.length})`);
 
 const available = filterAvailable(timberRecords);
 assert(available.length === 5, "Filter Available");
-console.log(`[PASS] 3.4 Filter Available Timber: ${available.length} items found`);
+console.log(`ok: available (${available.length})`);
 
 const unavailable = filterUnavailable(timberRecords);
 assert(unavailable.length === 1 && unavailable[0].type === "Bamboo", "Filter Unavailable");
-console.log("[PASS] 3.5 Filter Unavailable Timber: 1 item found");
+console.log("ok: unavailable (1)");
 
 const pending = filterPending(requestRecords);
 assert(pending.length === 2, "Filter Pending Requests");
-console.log(`[PASS] 3.6 Filter Pending Requests: ${pending.length} pending requests`);
+console.log(`ok: pending (${pending.length})`);
 
 const approved = filterApproved(requestRecords);
 assert(approved.length === 1 && approved[0].type === "Sal", "Filter Approved Requests");
-console.log("[PASS] 3.7 Filter Approved Requests: 1 approved request");
+console.log("ok: approved (1)");
 
 const declined = filterDeclined(requestRecords);
 assert(declined.length === 1 && declined[0].type === "Pine", "Filter Declined Requests");
-console.log("[PASS] 3.8 Filter Declined Requests: 1 declined request");
+console.log("ok: declined (1)");
 
-console.log("\n--> Testing 4. Searching Algorithms (Binary Search)");
+console.log("\nSearching (Binary Search)");
 
 const foundMgr = searchManagerName(timberRecords, "Amit Desai");
 assert(foundMgr.length === 2, "Search Manager Name");
-console.log(`[PASS] 4.2 Search Manager Name: Found ${foundMgr.length} records for Amit Desai`);
+console.log(`ok: search manager name (${foundMgr.length})`);
 
 const foundWorker = searchWorkerName(requestRecords, "Rohan Patil");
 assert(foundWorker.length === 1, "Search Worker Name");
-console.log("[PASS] 4.3 Search Worker Name: Found record for Rohan Patil");
+console.log("ok: search worker name (1)");
 
 const foundWh = searchWarehouseName(timberRecords, "Warehouse A");
 assert(foundWh.length === 2, "Search Warehouse Name");
-console.log(`[PASS] 4.4 Search Warehouse Name: Found ${foundWh.length} records for Warehouse A`);
+console.log(`ok: search warehouse (${foundWh.length})`);
 
 const foundAddr = searchAddress(timberRecords, "Gokul Road");
 assert(foundAddr.length === 2, "Search Address");
-console.log(`[PASS] 4.5 Search Address: Found ${foundAddr.length} records for Gokul Road`);
+console.log(`ok: search address (${foundAddr.length})`);
 
 const foundTimber = searchTimberName(timberRecords, "Teak");
 assert(foundTimber.length === 1 && foundTimber[0].type === "Teak", "Search Timber Name");
-console.log("[PASS] 4.6 Search Timber Name: Found record for Teak");
+console.log("ok: search timber name (1)");
 
 const foundSize = searchSize(timberRecords, "2x4");
 assert(foundSize.length === 3, "Search Size");
-console.log(`[PASS] 4.7 Search Size: Found ${foundSize.length} records for size 2x4`);
+console.log(`ok: search size (${foundSize.length})`);
 
 const notFound = binarySearch(timberRecords, "type", "Mahogany_Non_Existent");
 assert(notFound.length === 0, "Binary search non-existent");
-console.log("[PASS] Search Non-Existent: Correctly returns empty list ('Record Not Found')");
+console.log("ok: search non-existent (0)");
 
-console.log("\n--> Testing 1. Main Timber Management System Pipeline");
+console.log("\nPipeline");
 const pipelineRes = processTimberQuery(timberRecords, {
   search: "Oak",
   searchField: "type",
@@ -152,8 +152,6 @@ const pipelineRes = processTimberQuery(timberRecords, {
   sortOrder: "ASC",
 });
 assert(pipelineRes.count === 1 && pipelineRes.records[0].type === "Oak", "Main pipeline execution");
-console.log(`[PASS] 1. Main Algorithm Pipeline Output: Found ${pipelineRes.count} matching item: ${pipelineRes.records[0].type}`);
+console.log(`ok: pipeline (${pipelineRes.count} -> ${pipelineRes.records[0].type})`);
 
-console.log("\n============================================================");
-console.log("ALL ALGORITHMS VERIFIED AND FULLY PASSING SPECIFICATIONS!");
-console.log("============================================================");
+console.log("\nAll algorithm tests passed.");
