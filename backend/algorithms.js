@@ -1,14 +1,12 @@
 function compareValues(a, b) {
-  if (a === undefined || a === null) a = "";
-  if (b === undefined || b === null) b = "";
+  if (a == null) a = "";
+  if (b == null) b = "";
 
-  if (typeof a === "string" && typeof b === "string") {
-    const isDateA = !isNaN(Date.parse(a)) && (a.includes("-") || a.includes("/"));
-    const isDateB = !isNaN(Date.parse(b)) && (b.includes("-") || b.includes("/"));
-    if (isDateA && isDateB) {
-      const timeA = new Date(a).getTime();
-      const timeB = new Date(b).getTime();
-      return timeA < timeB ? -1 : timeA > timeB ? 1 : 0;
+  if (typeof a === "string" && typeof b === "string" && (a.includes("-") || a.includes("/")) && (b.includes("-") || b.includes("/"))) {
+    const tA = Date.parse(a);
+    const tB = Date.parse(b);
+    if (!isNaN(tA) && !isNaN(tB)) {
+      return tA < tB ? -1 : tA > tB ? 1 : 0;
     }
   }
 
@@ -18,20 +16,16 @@ function compareValues(a, b) {
     return numA < numB ? -1 : numA > numB ? 1 : 0;
   }
 
-  const strA = String(a).toLowerCase().trim();
-  const strB = String(b).toLowerCase().trim();
-  return strA.localeCompare(strB);
+  return String(a).toLowerCase().trim().localeCompare(String(b).toLowerCase().trim());
 }
 
 export function mergeSort(records, field, order = "ASC") {
   if (!Array.isArray(records) || records.length <= 1) {
     return records ? [...records] : [];
   }
-
   const mid = Math.floor(records.length / 2);
   const left = mergeSort(records.slice(0, mid), field, order);
   const right = mergeSort(records.slice(mid), field, order);
-
   return merge(left, right, field, order);
 }
 
@@ -43,229 +37,82 @@ function merge(left, right, field, order) {
 
   while (i < left.length && j < right.length) {
     const cmp = compareValues(left[i][field], right[j][field]);
-
-    if (isAsc) {
-      if (cmp <= 0) {
-        result.push(left[i]);
-        i++;
-      } else {
-        result.push(right[j]);
-        j++;
-      }
+    if (isAsc ? cmp <= 0 : cmp >= 0) {
+      result.push(left[i++]);
     } else {
-      if (cmp >= 0) {
-        result.push(left[i]);
-        i++;
-      } else {
-        result.push(right[j]);
-        j++;
-      }
+      result.push(right[j++]);
     }
   }
 
-  while (i < left.length) {
-    result.push(left[i]);
-    i++;
-  }
-  while (j < right.length) {
-    result.push(right[j]);
-    j++;
-  }
-
-  return result;
+  return result.concat(left.slice(i), right.slice(j));
 }
 
-export function sortByManagerName(records, order = "ASC") {
-  return mergeSort(records, "manager_name", order);
-}
+const getQty = (r) => Number(r.quantity ?? r.qty ?? 0);
+const getLimit = (r, threshold) => Number(r.min_stock_level ?? r.min ?? threshold);
+const getAvail = (r) => Number(r.available_quantity ?? r.quantity ?? r.qty ?? 0);
+const getStatus = (r) => String(r.request_status ?? r.status ?? "").toUpperCase();
 
-export function sortByDate(records, order = "ASC") {
-  return mergeSort(records, "date", order);
-}
-
-export function sortByPrice(records, order = "ASC") {
-  return mergeSort(records, "price", order);
-}
-
-export function sortByQuantity(records, order = "ASC") {
-  return mergeSort(records, "quantity", order);
-}
-
-export function sortByTimberType(records, order = "ASC") {
-  return mergeSort(records, "type", order);
-}
-
-export function filterInStock(records, threshold = 10) {
-  const result = [];
-  for (const record of records) {
-    const qty = Number(record.quantity ?? record.qty ?? 0);
-    const limit = Number(record.min_stock_level ?? record.min ?? threshold);
-    if (qty >= limit) {
-      result.push(record);
-    }
-  }
-  return result;
-}
-
-export function filterOutOfStock(records) {
-  const result = [];
-  for (const record of records) {
-    const qty = Number(record.quantity ?? record.qty ?? 0);
-    if (qty === 0) {
-      result.push(record);
-    }
-  }
-  return result;
-}
-
-export function filterLowStock(records, threshold = 10) {
-  const result = [];
-  for (const record of records) {
-    const qty = Number(record.quantity ?? record.qty ?? 0);
-    const limit = Number(record.min_stock_level ?? record.min ?? threshold);
-    if (qty > 0 && qty <= limit) {
-      result.push(record);
-    }
-  }
-  return result;
-}
-
-export function filterAvailable(records) {
-  const result = [];
-  for (const record of records) {
-    const avail = Number(record.available_quantity ?? record.quantity ?? record.qty ?? 0);
-    if (avail > 0) {
-      result.push(record);
-    }
-  }
-  return result;
-}
-
-export function filterUnavailable(records) {
-  const result = [];
-  for (const record of records) {
-    const avail = Number(record.available_quantity ?? record.quantity ?? record.qty ?? 0);
-    if (avail === 0) {
-      result.push(record);
-    }
-  }
-  return result;
-}
-
-export function filterPending(records) {
-  const result = [];
-  for (const record of records) {
-    const status = String(record.request_status ?? record.status ?? "").toUpperCase();
-    if (status === "PENDING") {
-      result.push(record);
-    }
-  }
-  return result;
-}
-
-export function filterApproved(records) {
-  const result = [];
-  for (const record of records) {
-    const status = String(record.request_status ?? record.status ?? "").toUpperCase();
-    if (status === "APPROVED" || status === "ACCEPTED") {
-      result.push(record);
-    }
-  }
-  return result;
-}
-
-export function filterDeclined(records) {
-  const result = [];
-  for (const record of records) {
-    const status = String(record.request_status ?? record.status ?? "").toUpperCase();
-    if (status === "DECLINED" || status === "REJECTED") {
-      result.push(record);
-    }
-  }
-  return result;
-}
+export const filterInStock = (records, threshold = 10) => records.filter((r) => getQty(r) >= getLimit(r, threshold));
+export const filterOutOfStock = (records) => records.filter((r) => getQty(r) === 0);
+export const filterLowStock = (records, threshold = 10) => records.filter((r) => {
+  const q = getQty(r);
+  return q > 0 && q <= getLimit(r, threshold);
+});
+export const filterAvailable = (records) => records.filter((r) => getAvail(r) > 0);
+export const filterUnavailable = (records) => records.filter((r) => getAvail(r) === 0);
+export const filterPending = (records) => records.filter((r) => getStatus(r) === "PENDING");
+export const filterApproved = (records) => records.filter((r) => getStatus(r) === "APPROVED" || getStatus(r) === "ACCEPTED");
+export const filterDeclined = (records) => records.filter((r) => getStatus(r) === "DECLINED" || getStatus(r) === "REJECTED");
 
 export function binarySearch(records, field, searchValue) {
   if (!Array.isArray(records) || records.length === 0) return [];
-  if (searchValue === undefined || searchValue === null || String(searchValue).trim() === "") {
-    return records;
-  }
+  if (!searchValue || String(searchValue).trim() === "") return records;
 
   const sorted = mergeSort(records, field, "ASC");
   const target = String(searchValue).toLowerCase().trim();
+  const matchesTarget = (r) => {
+    const val = String(r[field] ?? "").toLowerCase().trim();
+    return val === target || val.includes(target);
+  };
 
   let low = 0;
   let high = sorted.length - 1;
-  let matchIndex = -1;
+  let hit = -1;
 
   while (low <= high) {
     const mid = Math.floor((low + high) / 2);
     const midVal = String(sorted[mid][field] ?? "").toLowerCase().trim();
-
     if (midVal === target || midVal.includes(target)) {
-      matchIndex = mid;
-      break;
-    } else if (midVal < target) {
-      low = mid + 1;
-    } else {
-      high = mid - 1;
-    }
-  }
-
-  if (matchIndex === -1) {
-    return [];
-  }
-
-  const matches = [];
-
-  let left = matchIndex;
-  while (left >= 0) {
-    const val = String(sorted[left][field] ?? "").toLowerCase().trim();
-    if (val === target || val.includes(target)) {
-      matches.unshift(sorted[left]);
-      left--;
-    } else {
+      hit = mid;
       break;
     }
+    if (midVal < target) low = mid + 1;
+    else high = mid - 1;
   }
 
-  let right = matchIndex + 1;
-  while (right < sorted.length) {
-    const val = String(sorted[right][field] ?? "").toLowerCase().trim();
-    if (val === target || val.includes(target)) {
-      matches.push(sorted[right]);
-      right++;
-    } else {
-      break;
-    }
-  }
+  if (hit === -1) return [];
 
-  return matches;
+  let left = hit;
+  while (left > 0 && matchesTarget(sorted[left - 1])) left--;
+  let right = hit;
+  while (right + 1 < sorted.length && matchesTarget(sorted[right + 1])) right++;
+
+  return sorted.slice(left, right + 1);
 }
 
-export function searchManagerName(records, name) {
-  return binarySearch(records, "manager_name", name);
-}
-
-export function searchWorkerName(records, name) {
-  return binarySearch(records, "worker_name", name);
-}
-
-export function searchWarehouseName(records, name) {
-  return binarySearch(records, "warehouse", name);
-}
-
-export function searchAddress(records, address) {
-  return binarySearch(records, "address", address);
-}
-
-export function searchTimberName(records, name) {
-  return binarySearch(records, "type", name);
-}
-
-export function searchSize(records, size) {
-  return binarySearch(records, "size", size);
-}
+const FILTER_MAP = {
+  in_stock: filterInStock,
+  in: filterInStock,
+  out_of_stock: filterOutOfStock,
+  out: filterOutOfStock,
+  low_stock: filterLowStock,
+  low: filterLowStock,
+  available: filterAvailable,
+  unavailable: filterUnavailable,
+  pending: filterPending,
+  approved: filterApproved,
+  declined: filterDeclined,
+};
 
 export function processTimberQuery(records, options = {}) {
   let result = Array.isArray(records) ? [...records] : [];
@@ -274,53 +121,19 @@ export function processTimberQuery(records, options = {}) {
     if (options.searchField && options.searchField !== "all") {
       result = binarySearch(result, options.searchField, options.search);
     } else {
-      const typeMatches = binarySearch(result, "type", options.search);
-      const sizeMatches = binarySearch(result, "size", options.search);
       const seen = new Set();
-      const combined = [];
-      for (const item of [...typeMatches, ...sizeMatches]) {
+      result = [...binarySearch(result, "type", options.search), ...binarySearch(result, "size", options.search)].filter((item) => {
         const id = item.id || item.timber_id;
-        if (!seen.has(id)) {
-          seen.add(id);
-          combined.push(item);
-        }
-      }
-      result = combined;
+        if (seen.has(id)) return false;
+        seen.add(id);
+        return true;
+      });
     }
   }
 
-  if (options.filter) {
-    switch (options.filter.toLowerCase()) {
-      case "in_stock":
-      case "in":
-        result = filterInStock(result, options.threshold);
-        break;
-      case "out_of_stock":
-      case "out":
-        result = filterOutOfStock(result);
-        break;
-      case "low_stock":
-      case "low":
-        result = filterLowStock(result, options.threshold);
-        break;
-      case "available":
-        result = filterAvailable(result);
-        break;
-      case "unavailable":
-        result = filterUnavailable(result);
-        break;
-      case "pending":
-        result = filterPending(result);
-        break;
-      case "approved":
-        result = filterApproved(result);
-        break;
-      case "declined":
-        result = filterDeclined(result);
-        break;
-      default:
-        break;
-    }
+  const filterFn = options.filter && FILTER_MAP[options.filter.toLowerCase()];
+  if (filterFn) {
+    result = filterFn(result, options.threshold);
   }
 
   if (options.sortField) {
@@ -354,19 +167,18 @@ export class StockMutexLock {
 
     await currentLock;
 
-    let isReleased = false;
+    let released = false;
     return () => {
-      if (!isReleased) {
-        isReleased = true;
-        const remaining = (this.queueLengths.get(key) || 1) - 1;
-        if (remaining <= 0) {
-          this.queueLengths.delete(key);
-          this.locks.delete(key);
-        } else {
-          this.queueLengths.set(key, remaining);
-        }
-        release();
+      if (released) return;
+      released = true;
+      const remaining = (this.queueLengths.get(key) || 1) - 1;
+      if (remaining <= 0) {
+        this.queueLengths.delete(key);
+        this.locks.delete(key);
+      } else {
+        this.queueLengths.set(key, remaining);
       }
+      release();
     };
   }
 

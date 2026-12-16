@@ -21,12 +21,9 @@ export const posFloat = (v, msg = "Invalid length") => {
 export const validatePhone = (p, fallback = "+91 9999900000") => {
   if (!p) return fallback;
   const str = String(p).trim();
-  if (str.startsWith("-") || /[a-zA-Z]/.test(str)) {
-    throw new Error("Phone number cannot be negative or contain alphabetic characters.");
-  }
-  const digitsOnly = str.replace(/\D/g, "");
-  if (digitsOnly.length < 10 || digitsOnly.length > 15) {
-    throw new Error("Phone number must contain between 10 and 15 digits.");
+  const digits = str.replace(/\D/g, "");
+  if (str.startsWith("-") || /[a-zA-Z]/.test(str) || digits.length < 10 || digits.length > 15) {
+    throw new Error("Invalid phone number");
   }
   return str.startsWith("+") ? str : `+${str}`;
 };

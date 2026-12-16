@@ -1,10 +1,5 @@
 import {
   mergeSort,
-  sortByManagerName,
-  sortByDate,
-  sortByPrice,
-  sortByQuantity,
-  sortByTimberType,
   filterInStock,
   filterOutOfStock,
   filterLowStock,
@@ -14,12 +9,6 @@ import {
   filterApproved,
   filterDeclined,
   binarySearch,
-  searchManagerName,
-  searchWorkerName,
-  searchWarehouseName,
-  searchAddress,
-  searchTimberName,
-  searchSize,
   processTimberQuery,
 } from "./algorithms.js";
 
@@ -49,34 +38,24 @@ const requestRecords = [
 
 console.log("Sorting (Merge Sort)");
 
-const sortedByMgrAsc = sortByManagerName(timberRecords, "ASC");
-assert(sortedByMgrAsc[0].manager_name === "Amit Desai", "Sort by Manager Name ASC");
-const sortedByMgrDesc = sortByManagerName(timberRecords, "DESC");
-assert(sortedByMgrDesc[0].manager_name === "Priya Rao", "Sort by Manager Name DESC");
+assert(mergeSort(timberRecords, "manager_name", "ASC")[0].manager_name === "Amit Desai", "Sort by Manager Name ASC");
+assert(mergeSort(timberRecords, "manager_name", "DESC")[0].manager_name === "Priya Rao", "Sort by Manager Name DESC");
 console.log("ok: sort by manager name");
 
-const sortedByDateAsc = sortByDate(timberRecords, "ASC");
-assert(sortedByDateAsc[0].date === "2026-11-01", "Sort by Date Oldest first");
-const sortedByDateDesc = sortByDate(timberRecords, "DESC");
-assert(sortedByDateDesc[0].date === "2026-11-06", "Sort by Date Newest first");
+assert(mergeSort(timberRecords, "date", "ASC")[0].date === "2026-11-01", "Sort by Date Oldest first");
+assert(mergeSort(timberRecords, "date", "DESC")[0].date === "2026-11-06", "Sort by Date Newest first");
 console.log("ok: sort by date");
 
-const sortedByPriceAsc = sortByPrice(timberRecords, "ASC");
-assert(sortedByPriceAsc[0].price === 300, "Sort by Price Lowest");
-const sortedByPriceDesc = sortByPrice(timberRecords, "DESC");
-assert(sortedByPriceDesc[0].price === 850, "Sort by Price Highest");
+assert(mergeSort(timberRecords, "price", "ASC")[0].price === 300, "Sort by Price Lowest");
+assert(mergeSort(timberRecords, "price", "DESC")[0].price === 850, "Sort by Price Highest");
 console.log("ok: sort by price");
 
-const sortedByQtyAsc = sortByQuantity(timberRecords, "ASC");
-assert(sortedByQtyAsc[0].quantity === 0, "Sort by Qty Lowest");
-const sortedByQtyDesc = sortByQuantity(timberRecords, "DESC");
-assert(sortedByQtyDesc[0].quantity === 80, "Sort by Qty Highest");
+assert(mergeSort(timberRecords, "quantity", "ASC")[0].quantity === 0, "Sort by Qty Lowest");
+assert(mergeSort(timberRecords, "quantity", "DESC")[0].quantity === 80, "Sort by Qty Highest");
 console.log("ok: sort by quantity");
 
-const sortedByTypeAsc = sortByTimberType(timberRecords, "ASC");
-assert(sortedByTypeAsc[0].type === "Bamboo", "Sort by Type A-Z");
-const sortedByTypeDesc = sortByTimberType(timberRecords, "DESC");
-assert(sortedByTypeDesc[0].type === "Teak", "Sort by Type Z-A");
+assert(mergeSort(timberRecords, "type", "ASC")[0].type === "Bamboo", "Sort by Type A-Z");
+assert(mergeSort(timberRecords, "type", "DESC")[0].type === "Teak", "Sort by Type Z-A");
 console.log("ok: sort by timber type");
 
 console.log("\nFiltering (Linear)");
@@ -115,27 +94,27 @@ console.log("ok: declined (1)");
 
 console.log("\nSearching (Binary Search)");
 
-const foundMgr = searchManagerName(timberRecords, "Amit Desai");
+const foundMgr = binarySearch(timberRecords, "manager_name", "Amit Desai");
 assert(foundMgr.length === 2, "Search Manager Name");
 console.log(`ok: search manager name (${foundMgr.length})`);
 
-const foundWorker = searchWorkerName(requestRecords, "Rohan Patil");
+const foundWorker = binarySearch(requestRecords, "worker_name", "Rohan Patil");
 assert(foundWorker.length === 1, "Search Worker Name");
 console.log("ok: search worker name (1)");
 
-const foundWh = searchWarehouseName(timberRecords, "Warehouse A");
+const foundWh = binarySearch(timberRecords, "warehouse", "Warehouse A");
 assert(foundWh.length === 2, "Search Warehouse Name");
 console.log(`ok: search warehouse (${foundWh.length})`);
 
-const foundAddr = searchAddress(timberRecords, "Gokul Road");
+const foundAddr = binarySearch(timberRecords, "address", "Gokul Road");
 assert(foundAddr.length === 2, "Search Address");
 console.log(`ok: search address (${foundAddr.length})`);
 
-const foundTimber = searchTimberName(timberRecords, "Teak");
+const foundTimber = binarySearch(timberRecords, "type", "Teak");
 assert(foundTimber.length === 1 && foundTimber[0].type === "Teak", "Search Timber Name");
 console.log("ok: search timber name (1)");
 
-const foundSize = searchSize(timberRecords, "2x4");
+const foundSize = binarySearch(timberRecords, "size", "2x4");
 assert(foundSize.length === 3, "Search Size");
 console.log(`ok: search size (${foundSize.length})`);
 
